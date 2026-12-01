@@ -54,7 +54,7 @@ Use skill: **close-backlog-item**
 - Mark BACKLOG.md as DONE
 - Archive plan to zip (max 1 per month)
 - Add entry to CHANGELOG.md under ## Unreleased
-- Perform a local maintenance commit on master (limited files only)
+- Perform a local maintenance commit on the default branch (limited files only)
 - Do NOT push the default branch
 
 ---
@@ -82,10 +82,10 @@ Use skill: **close-backlog-item**
 
 0. **HINL: Dirty Working Tree** — if the working tree is not clean at task start: STOP, do not modify files, do not stash, do not reset, report to user.
 
-1. **ALWAYS work on a feature branch** — never implement on master/main
+1. **ALWAYS work on a feature branch** — never implement on the default branch/main
 2. **You MAY push feature/fix/hotfix branches** — never push the default branch
 3. **ALWAYS run build + tests** before marking anything as DONE
-4. **Maintenance commit on master** is ONLY allowed via close-backlog-item after merge, and ONLY for: BACKLOG.md, CHANGELOG.md, README.md, PRODUCT_OVERVIEW.md, plans/* removal, archived-plans_*.zip
+4. **Maintenance commit on the default branch** is ONLY allowed via close-backlog-item after merge, and ONLY for: BACKLOG.md, CHANGELOG.md, README.md, PRODUCT_OVERVIEW.md, plans/* removal, archived-plans_*.zip
 5. **ALWAYS present a checklist summary** before attempt_completion
 6. **NEVER modify ADRs or plans** outside Architect mode — they are read-only
 7. **Keep BACKLOG.md entries concise** — link to plans instead of duplicating

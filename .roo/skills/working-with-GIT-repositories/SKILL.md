@@ -42,9 +42,9 @@ If the working tree is NOT clean at the start of the task:
 - You MUST NEVER push the default branch
 - The user pushes master/main after manual testing
 
-## Maintenance Commit on Master
+## Maintenance Commit on Default Branch
 
-After merge, close-backlog-item may perform a local maintenance commit on master.
+After merge, close-backlog-item may perform a local maintenance commit on the default branch.
 Allowed files ONLY:
 - BACKLOG.md
 - CHANGELOG.md
