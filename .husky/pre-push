@@ -1,0 +1,17 @@
+BRANCH_NAME=$(git rev-parse --abbrev-ref HEAD)
+
+# Block push to master/main
+if [ "$BRANCH_NAME" = "master" ] || [ "$BRANCH_NAME" = "main" ]; then
+  echo "ERROR: Pushing $BRANCH_NAME is not allowed."
+  echo "The user pushes master/main after manual testing."
+  echo "You may only push feature/fix/hotfix branches."
+  exit 1
+fi
+
+# Allow push for feature/fix/hotfix branches
+if echo "$BRANCH_NAME" | grep -qE "^(feature|fix|hotfix)/"; then
+  exit 0
+fi
+
+# Warn on other branches but allow
+echo "WARNING: Pushing branch '$BRANCH_NAME' which is not feature/*, fix/*, or hotfix/*"

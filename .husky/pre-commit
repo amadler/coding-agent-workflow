@@ -1,25 +1,27 @@
-#!/usr/bin/env sh
-. "$(dirname "$0")/_/husky.sh"
-
 BRANCH_NAME=$(git rev-parse --abbrev-ref HEAD)
 
-# Block commits on master/main (except for specific files)
+# Allow maintenance commits on master/main with limited files
 if [ "$BRANCH_NAME" = "master" ] || [ "$BRANCH_NAME" = "main" ]; then
-  # Allow CHANGELOG.md and version bumps on master
   CHANGED_FILES=$(git diff --cached --name-only)
-  ONLY_ALLOWED=$(echo "$CHANGED_FILES" | grep -v -E "^(CHANGELOG.md|package.json|package-lock.json)$" | wc -l)
-  if [ "$ONLY_ALLOWED" -gt 0 ]; then
-    echo "ERROR: Committing to $BRANCH_NAME is not allowed."
-    echo "Create a feature branch first: git checkout -b feature/PXX-description"
-    exit 1
-  fi
+  for file in $CHANGED_FILES; do
+    case "$file" in
+      BACKLOG.md|CHANGELOG.md|README.md|PRODUCT_OVERVIEW.md|plans/*|archived-plans_*.zip)
+        ;;
+      *)
+        echo "ERROR: Committing to $BRANCH_NAME is only allowed for maintenance files."
+        echo "Allowed: BACKLOG.md, CHANGELOG.md, README.md, PRODUCT_OVERVIEW.md, plans/*, archived-plans_*.zip"
+        echo "Offending file: $file"
+        echo "Create a feature branch instead: git checkout -b feature/PXX-description"
+        exit 1
+        ;;
+    esac
+  done
+  exit 0
 fi
 
-# Enforce branch naming convention
-if [ "$BRANCH_NAME" != "master" ] && [ "$BRANCH_NAME" != "main" ] && [ "$BRANCH_NAME" != "develop" ]; then
-  if ! echo "$BRANCH_NAME" | grep -qE "^(feature|fix|hotfix)/"; then
-    echo "WARNING: Branch name '$BRANCH_NAME' does not follow convention."
-    echo "Expected: feature/PXX-*, fix/PXX-*, or hotfix/PXX-*"
-    echo "To commit anyway, use: git commit --no-verify"
-  fi
+# Warn on non-standard branch names
+if ! echo "$BRANCH_NAME" | grep -qE "^(feature|fix|hotfix)/"; then
+  echo "WARNING: Branch name '$BRANCH_NAME' does not follow convention."
+  echo "Expected: feature/*, fix/*, or hotfix/*"
+  echo "To commit anyway, use: git commit --no-verify"
 fi

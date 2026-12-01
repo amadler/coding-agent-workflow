@@ -9,8 +9,9 @@ Use this skill to implement ONE backlog item in a dedicated coding session.
 
 ## CRITICAL: Branch Requirement
 
-- You MUST be on a branch named feature/PXX-* before implementing
+- You MUST be on a branch named feature/*, fix/*, or hotfix/* before implementing
 - If you are on master/main, STOP and create a branch first
+- Branch naming: feature/PXX-name, fix/PXX-name, or hotfix/PXX-name (PXX optional)
 - If you skip this step, the implementation will be REJECTED
 
 ## Preparation
@@ -36,7 +37,7 @@ Use this skill to implement ONE backlog item in a dedicated coding session.
 3. Run relevant tests
 4. Follow project documentation and backlog rules
 5. Respect Git staged review and commit approval
-6. Never push or create a PR automatically
+6. You MAY push the feature branch (not master/main)
 
 ## Completion
 

@@ -33,15 +33,18 @@ Use skill: **implement-backlog-item**
 - Work exclusively on the feature branch
 - Implement + tests
 - Commit with descriptive message
+- You MAY push the feature branch (not master/main)
 
 ### Step 3: Code Review
 Use skill: **code-review**
 - Review changes against project standards and spec
 - Fix any issues found
 
-### Step 4: Merge (HITL)
+### Step 4: Merge (HITL — Human In The Loop)
 1. Present summary of changes to the user
-2. Wait for user decision: merge (local only, no push) or manual merge
+2. Wait for user decision:
+   - User says "merge" → `git checkout master && git merge feature/PXX --no-ff`
+   - User says "I'll merge manually" → stop here
 3. Do NOT push master
 
 ### Step 5: Close (after merge)
@@ -50,34 +53,39 @@ Use skill: **close-backlog-item**
 - Mark BACKLOG.md as DONE
 - Archive plan to zip (max 1 per month)
 - Add entry to CHANGELOG.md under ## Unreleased
+- Perform a local maintenance commit on master (limited files only)
+- Do NOT push master
 
 ---
 
 ## Available Skills
 
 ### Core Pipeline Skills (MUST use)
-- **plan-grooming** — When a plan in /plans/ needs a BACKLOG.md entry
-- **implement-backlog-item** — When implementing a backlog item
-- **code-review** — After implementation, before merge
-- **close-backlog-item** — After merge, to close the item properly
+| Skill | When to use |
+|-------|-------------|
+| **plan-grooming** | When a plan in /plans/ needs a BACKLOG.md entry |
+| **implement-backlog-item** | When implementing a backlog item |
+| **code-review** | After implementation, before merge |
+| **close-backlog-item** | After merge, to close the item properly |
 
 ### Supporting Skills (use when needed)
-- **working-with-GIT-repositories** — All git operations
-- **updating-backlog** — Creating or updating BACKLOG.md entries
-- **audit-project-backlog** — Periodic cleanup and consistency audit
-- **fix-broken-tests** — When tests are failing
-- **handoff** — When handing off to another agent session
+| Skill | When to use |
+|-------|-------------|
+| **working-with-GIT-repositories** | All git operations (branch, commit, merge, push) |
+| **updating-backlog** | Creating or updating BACKLOG.md entries |
+| **audit-project-backlog** | Periodic cleanup and consistency audit |
 
 ---
 
 ## Critical Rules
 
-1. ALWAYS work on a feature branch — never implement on master/main
-2. ALWAYS run build + tests before marking anything as DONE
-3. NEVER push master — user pushes after manual testing
-4. ALWAYS present a checklist summary before attempt_completion
-5. NEVER modify ADRs or plans outside Architect mode
-6. Keep BACKLOG.md entries concise — link to plans instead of duplicating
+1. **ALWAYS work on a feature branch** — never implement on master/main
+2. **You MAY push feature/fix/hotfix branches** — never push master/main
+3. **ALWAYS run build + tests** before marking anything as DONE
+4. **Maintenance commit on master** is ONLY allowed via close-backlog-item after merge, and ONLY for: BACKLOG.md, CHANGELOG.md, README.md, PRODUCT_OVERVIEW.md, plans/* removal, archived-plans_*.zip
+5. **ALWAYS present a checklist summary** before attempt_completion
+6. **NEVER modify ADRs or plans** outside Architect mode — they are read-only
+7. **Keep BACKLOG.md entries concise** — link to plans instead of duplicating
 
 ---
 

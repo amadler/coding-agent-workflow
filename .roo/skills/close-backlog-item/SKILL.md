@@ -1,7 +1,7 @@
 ---
 name: close-backlog-item
-description: Close a completed backlog item: verify, archive plan, update CHANGELOG.
----------------------------------------------------------------------------------------
+description: Close a completed backlog item: verify, archive plan, update CHANGELOG, maintenance commit.
+--------------------------------------------------------------------------------------------------------
 
 # Close Backlog Item
 
@@ -58,6 +58,7 @@ Rules:
 - Never archive ADRs
 - Never archive incomplete plans
 - Verify ZIP before deleting originals
+- Never delete existing archives
 
 ## 5. Update CHANGELOG.md
 
@@ -76,7 +77,26 @@ Use the appropriate category:
 - **Fixed** for bug fixes
 - **Removed** for deletions
 
-## 6. Checklist (BEFORE attempt_completion)
+## 6. Maintenance Commit (local only, no push)
+
+Stage and commit the changes on master:
+
+```
+git add BACKLOG.md CHANGELOG.md plans/ archived-plans_*.zip
+git commit -m "Close PXX: Title"
+```
+
+Allowed files ONLY:
+- BACKLOG.md
+- CHANGELOG.md
+- README.md (if updated)
+- PRODUCT_OVERVIEW.md (if updated)
+- plans/* (removal of completed plans)
+- archived-plans_*.zip (addition or update)
+
+Do NOT push master.
+
+## 7. Checklist (BEFORE attempt_completion)
 
 ```
 [OK] Close complete: PXX (title)
@@ -86,4 +106,5 @@ Use the appropriate category:
    - Plan archived: [OK]/N/A (to archive)
    - CHANGELOG updated: [OK] (## Unreleased)
    - Documentation updated: [OK]/N/A
+   - Maintenance commit: [OK] (local only, no push)
 ```

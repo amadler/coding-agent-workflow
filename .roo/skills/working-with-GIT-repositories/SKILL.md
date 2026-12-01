@@ -1,7 +1,7 @@
 ---
 name: working-with-GIT-repositories
-description: Git workflow: status checks, staged review, commit approval, no destructive operations without consent.
-------------------------------------------------------------------------------------------------------------------
+description: Git workflow: branch, commit, push, merge. No destructive operations without consent.
+-----------------------------------------------------------------------------------------------
 
 # Working with GIT Repositories
 
@@ -14,9 +14,10 @@ Before any git operation:
 
 ## Branch Rules
 
-- Always work on feature branches: feature/PXX-*
-- Never commit directly to master/main
-- If you need to create a branch: git checkout -b feature/PXX-name
+- Implementation work ALWAYS on feature branches: feature/*, fix/*, hotfix/*
+- Never implement directly on master/main
+- Branch naming: feature/PXX-name, fix/PXX-name, or hotfix/PXX-name (PXX optional)
+- Create branch: git checkout -b feature/PXX-name
 
 ## Commit Workflow
 
@@ -25,11 +26,30 @@ Before any git operation:
 3. Present staged changes to user for approval
 4. Only commit after user approval: git commit -m "descriptive message"
 
+## Push Rules
+
+- You MAY push feature/fix/hotfix branches
+- You MUST NEVER push master/main
+- The user pushes master/main after manual testing
+
+## Maintenance Commit on Master
+
+After merge, close-backlog-item may perform a local maintenance commit on master.
+Allowed files ONLY:
+- BACKLOG.md
+- CHANGELOG.md
+- README.md
+- PRODUCT_OVERVIEW.md
+- plans/* (removal of completed plans)
+- archived-plans_*.zip (addition or update)
+
+No push after maintenance commit.
+
 ## Merge Workflow
 
 1. Switch to target: git checkout master
 2. Merge: git merge feature/PXX --no-ff
-3. Do NOT push — user pushes after manual testing
+3. Do NOT push
 
 ## Safety Rules
 
