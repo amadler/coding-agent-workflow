@@ -19,8 +19,10 @@ while read local_ref local_sha remote_ref remote_sha; do
     continue
   fi
 
-  # Warn on other branches
-  echo "WARNING: Pushing branch '$branch' which is not feature/*, fix/*, or hotfix/*"
+  # Block other branches
+  echo "ERROR: Pushing branch '$branch' is not allowed."
+  echo "Only feature/*, fix/*, and hotfix/* branches can be pushed."
+  exit 1
 done
 
 exit 0
