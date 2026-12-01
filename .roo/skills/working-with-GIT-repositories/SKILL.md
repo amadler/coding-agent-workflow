@@ -9,7 +9,8 @@ description: Git workflow: branch, commit, push, merge. No destructive operation
 
 Before any git operation:
 1. Check git status: git status
-2. Note current branch
+2. Determine the default branch: run `git symbolic-ref refs/remotes/origin/HEAD` or use `master` as fallback
+3. Note current branch
 3. Check for unstaged/uncommitted changes
 
 ### HINL: Dirty Working Tree
@@ -24,7 +25,7 @@ If the working tree is NOT clean at the start of the task:
 ## Branch Rules
 
 - Implementation work ALWAYS on feature branches: feature/*, fix/*, hotfix/*
-- Never implement directly on master/main
+- Never implement directly on the default branch
 - Branch naming: feature/PXX-name, fix/PXX-name, or hotfix/PXX-name (PXX optional)
 - Create branch: git checkout -b feature/PXX-name
 
@@ -38,7 +39,7 @@ If the working tree is NOT clean at the start of the task:
 ## Push Rules
 
 - You MAY push feature/fix/hotfix branches
-- You MUST NEVER push master/main
+- You MUST NEVER push the default branch
 - The user pushes master/main after manual testing
 
 ## Maintenance Commit on Master
@@ -56,7 +57,7 @@ No push after maintenance commit.
 
 ## Merge Workflow
 
-1. Switch to target: git checkout master
+1. Switch to target: git checkout $DEFAULT_BRANCH
 2. Merge: git merge feature/PXX --no-ff
 3. Do NOT push
 

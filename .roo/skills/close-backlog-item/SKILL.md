@@ -7,14 +7,14 @@ description: Close a completed backlog item: verify, archive plan, update CHANGE
 
 Use this skill after a backlog item has been implemented, reviewed, and merged.
 
-**Run only after merge to master/main is complete.**
+**Run only after merge to the default branch is complete.**
 
 ## 1. Preflight
 
 1. Identify the backlog item (P##) from context
 2. Read its entry in BACKLOG.md
 3. Check that the feature branch was merged (not deleted)
-4. Ensure you are on master/main branch
+4. Ensure you are on the default branch
 
 ## 2. Verification
 
@@ -94,7 +94,7 @@ Allowed files ONLY:
 - plans/* (removal of completed plans)
 - archived-plans_*.zip (addition or update)
 
-Do NOT push master.
+Do NOT push the default branch.
 
 ## 7. Checklist (BEFORE attempt_completion)
 

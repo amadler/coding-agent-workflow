@@ -16,7 +16,8 @@ Preflight -> [Groom] -> Implement -> Code Review -> Merge (HITL) -> Close
 
 ### Step 0: Preflight (ALWAYS)
 1. Identify the backlog item (P##) or plan file
-2. **Check current branch** — if on master/main, STOP and create a branch: `git checkout -b feature/PXX-short-description`
+2. **Determine the default branch**: run `git symbolic-ref refs/remotes/origin/HEAD` or use `master` as fallback
+3. **Check current branch** — if on the default branch (master/main), STOP and create a branch: `git checkout -b feature/PXX-short-description`
 3. If branch already exists, use it (resuming work)
 4. Load relevant skills from the list below
 
@@ -33,7 +34,7 @@ Use skill: **implement-backlog-item**
 - Work exclusively on the feature branch
 - Implement + tests
 - Commit with descriptive message
-- You MAY push the feature branch (not master/main)
+- You MAY push the feature branch (not the default branch)
 
 ### Step 3: Code Review
 Use skill: **code-review**
@@ -43,9 +44,9 @@ Use skill: **code-review**
 ### Step 4: Merge (HITL — Human In The Loop)
 1. Present summary of changes to the user
 2. Wait for user decision:
-   - User says "merge" → `git checkout master && git merge feature/PXX --no-ff`
+   - User says "merge" → `git checkout $DEFAULT_BRANCH && git merge feature/PXX --no-ff`
    - User says "I'll merge manually" → stop here
-3. Do NOT push master
+3. Do NOT push the default branch
 
 ### Step 5: Close (after merge)
 Use skill: **close-backlog-item**
@@ -54,7 +55,7 @@ Use skill: **close-backlog-item**
 - Archive plan to zip (max 1 per month)
 - Add entry to CHANGELOG.md under ## Unreleased
 - Perform a local maintenance commit on master (limited files only)
-- Do NOT push master
+- Do NOT push the default branch
 
 ---
 
@@ -82,7 +83,7 @@ Use skill: **close-backlog-item**
 0. **HINL: Dirty Working Tree** — if the working tree is not clean at task start: STOP, do not modify files, do not stash, do not reset, report to user.
 
 1. **ALWAYS work on a feature branch** — never implement on master/main
-2. **You MAY push feature/fix/hotfix branches** — never push master/main
+2. **You MAY push feature/fix/hotfix branches** — never push the default branch
 3. **ALWAYS run build + tests** before marking anything as DONE
 4. **Maintenance commit on master** is ONLY allowed via close-backlog-item after merge, and ONLY for: BACKLOG.md, CHANGELOG.md, README.md, PRODUCT_OVERVIEW.md, plans/* removal, archived-plans_*.zip
 5. **ALWAYS present a checklist summary** before attempt_completion
