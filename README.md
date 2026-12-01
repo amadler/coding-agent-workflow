@@ -47,14 +47,12 @@ npx husky init
 
 ### 2. Restore template hooks
 
-`husky init` creates default hooks. Overwrite them with the template versions:
+`husky init` creates default hooks. Replace them with the hooks from this template:
 
 ```bash
 copy .husky/pre-commit .husky/pre-commit
 copy .husky/pre-push .husky/pre-push
 ```
-
-(These commands copy from the template repo to your project.)
 
 ### 3. Edit AGENTS.md
 

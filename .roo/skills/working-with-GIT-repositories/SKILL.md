@@ -11,7 +11,7 @@ Before any git operation:
 1. Check git status: git status
 2. Determine the default branch: run `git symbolic-ref refs/remotes/origin/HEAD` or use `master` as fallback
 3. Note current branch
-3. Check for unstaged/uncommitted changes
+4. Check for unstaged/uncommitted changes
 
 ### HINL: Dirty Working Tree
 

@@ -18,8 +18,8 @@ Preflight -> [Groom] -> Implement -> Code Review -> Merge (HITL) -> Close
 1. Identify the backlog item (P##) or plan file
 2. **Determine the default branch**: run `git symbolic-ref refs/remotes/origin/HEAD` or use `master` as fallback
 3. **Check current branch** — if on the default branch (master/main), STOP and create a branch: `git checkout -b feature/PXX-short-description`
-3. If branch already exists, use it (resuming work)
-4. Load relevant skills from the list below
+4. If branch already exists, use it (resuming work)
+5. Load relevant skills from the list below
 
 ### Step 1: Groom (if plan exists in /plans/)
 Use skill: **plan-grooming**
