@@ -2,6 +2,7 @@
 
 This document captures the design decisions, intent, and workflow behind the coding-agent-workflow template.
 Created 2026-12-01 during a grilling session between the user and the AI agent.
+Last updated: 2026-12-01 (after code review fixes).
 
 ---
 
@@ -41,19 +42,19 @@ plan-grooming (before implementation) and close-backlog-item (after merge). Sepa
 Single-item-only operation to avoid merge conflicts.
 
 ### 2.4 Mandatory feature branch
-Pipeline starts with branch check. If on master/main, STOP and create a branch.
+Pipeline starts with branch check. If on default branch, STOP and create a branch.
 
 ### 2.5 Push allowed for feature branches
-Agent MAY push feature/fix/hotfix branches. NEVER push master/main.
+Agent MAY push feature/fix/hotfix branches. NEVER push default branch.
 
-### 2.6 Maintenance commit on master
-After merge, close-backlog-item may do a local maintenance commit on master with limited files:
+### 2.6 Maintenance commit on default branch
+After merge, close-backlog-item may do a local maintenance commit on the default branch with limited files:
 BACKLOG.md, CHANGELOG.md, README.md, PRODUCT_OVERVIEW.md, plans/* removal, archived-plans_*.zip.
-No push after maintenance commit.
+No push after maintenance commit. Includes staged review before commit.
 
 ### 2.7 Husky pre-commit + pre-push
-pre-commit: blocks master/main except maintenance files.
-pre-push: blocks push to master/main entirely, allows feature/fix/hotfix.
+pre-commit: blocks default branch except maintenance files. Enforces feature/*|fix/*|hotfix/* naming.
+pre-push: blocks push to default branch entirely. Enforces feature/*|fix/*|hotfix/* naming.
 
 ### 2.8 Archive frequency: 30 days
 Max one archive per 30-day period.
@@ -73,15 +74,24 @@ Version-controlled with project. Copy to other projects as needed.
 ### 2.13 No duplication between AGENTS.md and skills
 AGENTS.md = pipeline + invariants. Skills = procedure. Hooks = technical enforcement.
 
+### 2.14 Dynamic DEFAULT_BRANCH detection
+All git commands use $DEFAULT_BRANCH detected from remote HEAD, not hardcoded master/main.
+Fallback to "master" if detection fails. Works with master, main, develop, trunk, etc.
+
+### 2.15 HINL: Dirty Working Tree
+If working tree is not clean at task start: STOP, do not modify files, do not stash, do not reset, report to user.
+
 ---
 
 ## 3. Complete Workflow
 
 ### Step 0: Preflight (ALWAYS)
 1. Identify the backlog item (P##) or plan file
-2. Check current branch — if on master/main, STOP and create: git checkout -b feature/PXX-name
-3. If branch already exists, use it (resuming work)
-4. Load relevant skills
+2. Determine the default branch: git symbolic-ref refs/remotes/origin/HEAD or fallback "master"
+3. Check current branch — if on default branch, STOP and create: git checkout -b feature/PXX-name
+4. If branch already exists, use it (resuming work)
+5. HINL: if working tree is dirty, STOP and report
+6. Load relevant skills
 
 ### Step 1: Groom (if plan exists in /plans/)
 Skill: plan-grooming
@@ -106,7 +116,7 @@ Skill: code-review
 ### Step 4: Merge (HITL)
 1. Present summary of changes to the user
 2. Wait for user decision: merge (local only, no push) or manual merge
-3. Do NOT push master
+3. Do NOT push default branch
 
 ### Step 5: Close (after merge)
 Skill: close-backlog-item
@@ -114,7 +124,7 @@ Skill: close-backlog-item
 2. Mark BACKLOG.md as DONE
 3. Archive plan to zip (max 1 per month)
 4. Add entry to CHANGELOG.md under ## Unreleased
-5. Local maintenance commit on master (no push)
+5. Staged review + local maintenance commit on default branch (no push)
 
 ---
 
@@ -140,8 +150,8 @@ coding-agent-workflow/
 ├── DESIGN.md                    # This file — intent and design decisions
 ├── .gitignore
 ├── .husky/
-│   ├── pre-commit              # Blocks master/main except maintenance files
-│   └── pre-push                # Blocks push to master/main entirely
+│   ├── pre-commit              # Blocks default branch except maintenance files
+│   └── pre-push                # Blocks push to default branch entirely
 └── .roo/
     └── skills/
         ├── plan-grooming/SKILL.md
@@ -156,22 +166,40 @@ coding-agent-workflow/
 
 ## 6. Git Rules Summary
 
-| Action | master/main | feature/* | fix/* | hotfix/* |
-|--------|-------------|-----------|-------|----------|
+| Action | default branch | feature/* | fix/* | hotfix/* |
+|--------|----------------|-----------|-------|----------|
 | Implement | NEVER | ALWAYS | ALWAYS | ALWAYS |
 | Commit | Maintenance only | Yes | Yes | Yes |
 | Push | NEVER | Yes | Yes | Yes |
-| Merge into | N/A | No | No | No |
-| Merge from | feature/* | N/A | N/A | N/A |
+| Receive feature merge | Yes | N/A | N/A | N/A |
 
-Maintenance commit on master: ONLY BACKLOG.md, CHANGELOG.md, README.md, PRODUCT_OVERVIEW.md, plans/*, archived-plans_*.zip.
+Maintenance commit on default branch: ONLY BACKLOG.md, CHANGELOG.md, README.md, PRODUCT_OVERVIEW.md, plans/*, archived-plans_*.zip.
+
+Default branch is detected dynamically: git symbolic-ref refs/remotes/origin/HEAD (fallback: master).
 
 ---
 
-## 7. Known Limitations
+## 7. Hook Behavior
+
+### pre-commit
+- On default branch: allows ONLY maintenance files (BACKLOG.md, CHANGELOG.md, README.md, PRODUCT_OVERVIEW.md, plans/*, archived-plans_*.zip)
+- On feature/*|fix/*|hotfix/*: allows all files
+- On other branches: BLOCKS with exit 1
+
+### pre-push
+- Pushing default branch: BLOCKS with exit 1
+- Pushing feature/*|fix/*|hotfix/*: allows
+- Pushing other branches: BLOCKS with exit 1
+
+Both hooks detect the default branch dynamically.
+
+---
+
+## 8. Known Limitations
 
 - No enforcement beyond skill instructions + git hooks
 - No CI/CD integration
 - No automatic versioning
 - No PR workflow
 - Skills are instructions, not executable code
+- plans/* in maintenance commit is broad (allows edits, not just deletion)
