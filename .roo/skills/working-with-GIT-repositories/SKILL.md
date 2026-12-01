@@ -12,6 +12,15 @@ Before any git operation:
 2. Note current branch
 3. Check for unstaged/uncommitted changes
 
+### HINL: Dirty Working Tree
+
+If the working tree is NOT clean at the start of the task:
+- STOP
+- Do NOT modify files
+- Do NOT stash
+- Do NOT reset
+- Report existing changes to the user and wait for instructions
+
 ## Branch Rules
 
 - Implementation work ALWAYS on feature branches: feature/*, fix/*, hotfix/*

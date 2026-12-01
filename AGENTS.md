@@ -79,6 +79,8 @@ Use skill: **close-backlog-item**
 
 ## Critical Rules
 
+0. **HINL: Dirty Working Tree** — if the working tree is not clean at task start: STOP, do not modify files, do not stash, do not reset, report to user.
+
 1. **ALWAYS work on a feature branch** — never implement on master/main
 2. **You MAY push feature/fix/hotfix branches** — never push master/main
 3. **ALWAYS run build + tests** before marking anything as DONE

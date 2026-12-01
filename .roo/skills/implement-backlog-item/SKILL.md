@@ -16,6 +16,15 @@ Use this skill to implement ONE backlog item in a dedicated coding session.
 
 ## Preparation
 
+### HINL: Dirty Working Tree
+
+If the working tree is NOT clean at the start:
+- STOP
+- Do NOT modify files
+- Do NOT stash
+- Do NOT reset
+- Report existing changes to the user and wait for instructions
+
 1. Read AGENTS.md, especially its skills section
 2. Apply working-with-GIT-repositories and updating-backlog
 3. Perform Git preflight
