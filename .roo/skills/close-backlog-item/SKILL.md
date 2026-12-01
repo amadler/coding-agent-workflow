@@ -79,12 +79,12 @@ Use the appropriate category:
 
 ## 6. Maintenance Commit (local only, no push)
 
-Stage and commit the changes on master:
+Before committing, follow the Git staged review workflow:
 
-```
-git add BACKLOG.md CHANGELOG.md plans/ archived-plans_*.zip
-git commit -m "Close PXX: Title"
-```
+1. Stage changes: git add BACKLOG.md CHANGELOG.md (and any other maintenance files)
+2. Review staged diff: git diff --cached
+3. Present staged changes to the user for approval
+4. Only commit after user approval: git commit -m "Close PXX: Title"
 
 Allowed files ONLY:
 - BACKLOG.md
@@ -106,5 +106,5 @@ Do NOT push master.
    - Plan archived: [OK]/N/A (to archive)
    - CHANGELOG updated: [OK] (## Unreleased)
    - Documentation updated: [OK]/N/A
-   - Maintenance commit: [OK] (local only, no push)
+   - Maintenance commit: [OK] (staged review done, local only, no push)
 ```

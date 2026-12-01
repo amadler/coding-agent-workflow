@@ -36,25 +36,31 @@ See [AGENTS.md](AGENTS.md) for full details.
 | updating-backlog | Create, update, complete backlog items |
 | audit-project-backlog | Periodic cleanup and consistency audit |
 
-## How to use
+## Setup
 
-### New project
-1. Copy this repo's contents to your project
-2. Edit AGENTS.md with project-specific details
-3. Install Husky: npm install husky --save-dev && npx husky init
-4. Copy .husky/pre-commit and .husky/pre-push
+### 1. Install Husky
 
-### Setup
+```bash
+npm install husky --save-dev
+npx husky init
+```
 
-1. Install Husky:
-   npm install husky --save-dev
-   npx husky init
+### 2. Copy hooks from template
 
-2. Copy hooks from template:
-   copy .husky/pre-commit .husky/pre-commit
-   copy .husky/pre-push .husky/pre-push
+```bash
+copy .husky/pre-commit .husky/pre-commit
+copy .husky/pre-push .husky/pre-push
+```
 
-### Requirements
+### 3. Edit AGENTS.md
+
+Add project-specific:
+- Build/test commands under ## Build / Test / Lint
+- Non-obvious project facts under ## Non-Obvious Project Facts
+- Code style rules under ## Code Style
+
+## Requirements
+
 - Node.js 18+
 - Git
 - Zoo (or compatible AI coding agent)

@@ -1,17 +1,26 @@
-BRANCH_NAME=$(git rev-parse --abbrev-ref HEAD)
+#!/bin/sh
 
-# Block push to master/main
-if [ "$BRANCH_NAME" = "master" ] || [ "$BRANCH_NAME" = "main" ]; then
-  echo "ERROR: Pushing $BRANCH_NAME is not allowed."
-  echo "The user pushes master/main after manual testing."
-  echo "You may only push feature/fix/hotfix branches."
-  exit 1
-fi
+# pre-push hook: reads refs being pushed from stdin
+# Format: <local-ref> <local-sha1> <remote-ref> <remote-sha1>
 
-# Allow push for feature/fix/hotfix branches
-if echo "$BRANCH_NAME" | grep -qE "^(feature|fix|hotfix)/"; then
-  exit 0
-fi
+while read local_ref local_sha remote_ref remote_sha; do
+  branch=${remote_ref#refs/heads/}
 
-# Warn on other branches but allow
-echo "WARNING: Pushing branch '$BRANCH_NAME' which is not feature/*, fix/*, or hotfix/*"
+  # Block push to master/main
+  if [ "$branch" = "master" ] || [ "$branch" = "main" ]; then
+    echo "ERROR: Pushing $branch is not allowed."
+    echo "The user pushes master/main after manual testing."
+    echo "You may only push feature/fix/hotfix branches."
+    exit 1
+  fi
+
+  # Allow feature/fix/hotfix
+  if echo "$branch" | grep -qE "^(feature|fix|hotfix)/"; then
+    continue
+  fi
+
+  # Warn on other branches
+  echo "WARNING: Pushing branch '$branch' which is not feature/*, fix/*, or hotfix/*"
+done
+
+exit 0
