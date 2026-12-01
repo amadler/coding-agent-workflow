@@ -62,19 +62,19 @@ Use skill: **close-backlog-item**
 ## Available Skills
 
 ### Core Pipeline Skills (MUST use)
-| Skill | When to use |
-|-------|-------------|
-| **plan-grooming** | When a plan in /plans/ needs a BACKLOG.md entry |
-| **implement-backlog-item** | When implementing a backlog item |
-| **code-review** | After implementation, before merge |
-| **close-backlog-item** | After merge, to close the item properly |
+| Skill                      | When to use                                     |
+| -------------------------- | ----------------------------------------------- |
+| **plan-grooming**          | When a plan in /plans/ needs a BACKLOG.md entry |
+| **implement-backlog-item** | When implementing a backlog item                |
+| **code-review**            | After implementation, before merge              |
+| **close-backlog-item**     | After merge, to close the item properly         |
 
 ### Supporting Skills (use when needed)
-| Skill | When to use |
-|-------|-------------|
+| Skill                             | When to use                                      |
+| --------------------------------- | ------------------------------------------------ |
 | **working-with-GIT-repositories** | All git operations (branch, commit, merge, push) |
-| **updating-backlog** | Creating or updating BACKLOG.md entries |
-| **audit-project-backlog** | Periodic cleanup and consistency audit |
+| **updating-backlog**              | Creating or updating BACKLOG.md entries          |
+| **audit-project-backlog**         | Periodic cleanup and consistency audit           |
 
 ---
 
@@ -82,7 +82,7 @@ Use skill: **close-backlog-item**
 
 0. **HINL: Dirty Working Tree** — if the working tree is not clean at task start: STOP, do not modify files, do not stash, do not reset, report to user.
 
-1. **ALWAYS work on a feature branch** — never implement on the default branch/main
+1. **ALWAYS work on a feature branch** — never implement on the default 
 2. **You MAY push feature/fix/hotfix branches** — never push the default branch
 3. **ALWAYS run build + tests** before marking anything as DONE
 4. **Maintenance commit on the default branch** is ONLY allowed via close-backlog-item after merge, and ONLY for: BACKLOG.md, CHANGELOG.md, README.md, PRODUCT_OVERVIEW.md, plans/* removal, archived-plans_*.zip
