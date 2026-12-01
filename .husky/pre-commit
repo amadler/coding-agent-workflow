@@ -25,9 +25,9 @@ if [ "$BRANCH_NAME" = "$DEFAULT_BRANCH" ]; then
 fi
 
 # Enforce branch naming convention
-if ! echo "$BRANCH_NAME" | grep -qE "^(feature|fix|hotfix)/"; then
+if ! echo "$BRANCH_NAME" | grep -qE "^(feature|fix|hotfix|chore|refactor)/"; then
   echo "ERROR: Branch name '$BRANCH_NAME' does not follow convention."
-  echo "Expected: feature/*, fix/*, or hotfix/*"
+  echo "Expected: feature/*, fix/*, hotfix/*, chore/*, or refactor/*"
   echo "Create a proper branch: git checkout -b feature/your-description"
   exit 1
 fi
