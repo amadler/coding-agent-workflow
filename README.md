@@ -44,6 +44,16 @@ See [AGENTS.md](AGENTS.md) for full details.
 3. Install Husky: npm install husky --save-dev && npx husky init
 4. Copy .husky/pre-commit and .husky/pre-push
 
+### Setup
+
+1. Install Husky:
+   npm install husky --save-dev
+   npx husky init
+
+2. Copy hooks from template:
+   copy .husky/pre-commit .husky/pre-commit
+   copy .husky/pre-push .husky/pre-push
+
 ### Requirements
 - Node.js 18+
 - Git
