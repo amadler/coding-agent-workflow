@@ -22,7 +22,7 @@ See [AGENTS.md](AGENTS.md) for full details.
 | Implement | NEVER | ALWAYS |
 | Commit | Maintenance only | Yes |
 | Push | NEVER | Yes |
-| Merge into | feature/* | N/A |
+| Receive feature merge | Yes | N/A |
 
 ## Skills included
 
@@ -45,12 +45,16 @@ npm install husky --save-dev
 npx husky init
 ```
 
-### 2. Copy hooks from template
+### 2. Restore template hooks
+
+`husky init` creates default hooks. Overwrite them with the template versions:
 
 ```bash
 copy .husky/pre-commit .husky/pre-commit
 copy .husky/pre-push .husky/pre-push
 ```
+
+(These commands copy from the template repo to your project.)
 
 ### 3. Edit AGENTS.md
 
