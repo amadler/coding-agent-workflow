@@ -1,7 +1,7 @@
 ---
 name: code-review
 description: Review changes against project standards and specification.
-------------------------------------------------------------------------
+---
 
 # Code Review
 

@@ -1,7 +1,7 @@
 ---
 name: updating-backlog
 description: Create, update, complete, and archive backlog items in BACKLOG.md.
---------------------------------------------------------------------------------
+---
 
 # Updating Backlog
 

@@ -2,7 +2,7 @@
 
 name: plan-grooming
 description: Process plans from /plans/ into well-formed BACKLOG.md entries.
------------------------------------------------------------------------------
+---
 
 # Plan Grooming
 

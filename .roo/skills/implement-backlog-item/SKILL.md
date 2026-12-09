@@ -1,7 +1,7 @@
 ---
 name: implement-backlog-item
 description: Implement a single backlog item on an isolated feature branch.
---------------------------------------------------------------------------------
+---
 
 # Implement Backlog Item
 

@@ -1,7 +1,7 @@
 ---
 name: e2e-writing
 description: Write Playwright E2E tests with Gherkin story documents, Page Objects, and helper refactoring. Protects existing tests from modification.
--------------------------------------------------------------------------------------------
+---
 
 # E2E Writing
 
@@ -11,6 +11,7 @@ Use this skill when you want to add Playwright E2E tests for a specific feature 
 Call it explicitly when you need E2E coverage.
 
 ## When NOT to use
+
 - Do NOT use this skill as part of every feature implementation
 - E2E tests are written on request, not per-backlog-item
 - Unit/integration tests are the default — use those in the pipeline
@@ -26,17 +27,20 @@ E2E tests guard against regressions introduced by AI agents. They are systemic (
 ## CRITICAL RULES
 
 ### Existing tests are READ-ONLY
+
 - NEVER modify an existing `*.spec.ts` file
 - If you believe a test needs changing: STOP, report to the user, wait for explicit approval
 - Only create NEW spec files
 - The pre-commit hook enforces this — modifications to existing spec files will be rejected
 
 ### No mocking without justification
+
 - Mock only when there is NO alternative (e.g. auth guard, third-party API)
 - Every mock must be documented with a comment explaining WHY
 - Prefer real API calls and real UI interaction
 
 ### Story before test
+
 - Every test MUST have a corresponding story document
 - Write the story FIRST, then the test
 - Stories go in `e2e/stories/`
@@ -47,7 +51,7 @@ E2E tests guard against regressions introduced by AI agents. They are systemic (
 
 ### Phase 1: Write the Story (user-story-creator mode)
 
-1. Switch to **user-story-creator** mode
+1. Switch to **user-story-creator** mode if available
 2. Create a story document in `e2e/stories/STORY-NNN-description.md`
 3. Use Gherkin-like format for humans:
 
@@ -57,16 +61,18 @@ E2E tests guard against regressions introduced by AI agents. They are systemic (
 Jako <rola> chcę <czynność> żeby <korzyść>.
 
 GIVEN <warunek początkowy>
-  AND <dodatkowy warunek>
+AND <dodatkowy warunek>
 WHEN <akcja>
-  AND <dodatkowa akcja>
+AND <dodatkowa akcja>
 THEN <oczekiwany rezultat>
-  AND <dodatkowy rezultat>
+AND <dodatkowy rezultat>
 
 ## Test coverage
+
 - `e2e/regression/feature.spec.ts`
 
 ## Edge cases
+
 - <przypadek brzegowy 1>
 - <przypadek brzegowy 2>
 ```
@@ -86,11 +92,11 @@ THEN <oczekiwany rezultat>
 3. Test structure:
 
 ```typescript
-import { test, expect } from '@playwright/test';
-import { LoginPage } from '../pages/login.page';
+import { test, expect } from "@playwright/test";
+import { LoginPage } from "../pages/login.page";
 
-test.describe('Feature name', () => {
-  test('should do something specific', async ({ page }) => {
+test.describe("Feature name", () => {
+  test("should do something specific", async ({ page }) => {
     // Arrange
     const loginPage = new LoginPage(page);
     await loginPage.loginAsTestUser();
@@ -99,7 +105,7 @@ test.describe('Feature name', () => {
     // ... user actions ...
 
     // Assert
-    await expect(page.locator('.selector')).toBeVisible();
+    await expect(page.locator(".selector")).toBeVisible();
   });
 });
 ```
@@ -175,3 +181,4 @@ npx playwright test --debug                  # Debug mode
    - Helpers extracted: [OK]/N/A
    - Test passes: [OK] (npx playwright test)
    - No existing tests modified: [OK]
+```

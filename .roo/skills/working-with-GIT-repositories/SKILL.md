@@ -1,5 +1,5 @@
 ---
-name: working-with-GIT-repositories
+name: working-with-git-repositories
 description: Git workflow: branch, commit, push, merge. No destructive operations without consent.
 ---
 

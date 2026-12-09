@@ -1,7 +1,7 @@
 ---
 name: close-backlog-item
 description: Close a completed backlog item: verify, archive plan, update CHANGELOG, maintenance commit.
---------------------------------------------------------------------------------------------------------
+---
 
 # Close Backlog Item
 

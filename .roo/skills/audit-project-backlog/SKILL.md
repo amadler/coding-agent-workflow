@@ -1,7 +1,7 @@
 ---
 name: audit-project-backlog
 description: Audit and reconcile backlog, changelog, plans, tests, and project documentation.
-----------------------------------------------------------------------------------------------
+---
 
 # Audit Project Backlog
 
