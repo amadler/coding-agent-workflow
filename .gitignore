@@ -2,3 +2,10 @@ node_modules/
 dist/
 .DS_Store
 *.log
+
+# Knip
+knip-report*
+.knip/
+
+# dependency-cruiser
+.dependency-cruiser-output*

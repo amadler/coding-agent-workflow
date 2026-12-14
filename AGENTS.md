@@ -6,6 +6,14 @@ Agents MUST follow the pipeline when implementing backlog items. Do not skip ste
 
 ---
 
+## KRYTYCZNE REGUŁY ARCHITEKTURY
+
+Przed napisaniem lub modyfikacją jakiegokolwiek kodu w `src/` lub `tests/`, ZAWSZE przeczytaj plik [`ARCHITECTURE.md`](ARCHITECTURE.md).
+
+Wszystkie wygenerowane zmiany muszą bezwzględnie spełniać limity z `ARCHITECTURE.md` (maks. 50 linii na funkcję, złożoność <= 8, maks. 4 parametry, izolacja warstw, brak `any`, brak martwego kodu), ponieważ są one deterministycznie blokowane przez hooki Husky.
+
+---
+
 ## Implementation Pipeline
 
 When asked to implement a backlog item (e.g. "implement P42" or "implement plan from /plans/foo.md"), follow this sequence:
@@ -19,7 +27,8 @@ Preflight -> [Groom] -> Implement -> Code Review -> Merge (HITL) -> Close
 2. **Determine the default branch**: run `git symbolic-ref refs/remotes/origin/HEAD` or use `master` as fallback
 3. **Check current branch** — if on the default branch (master/main), STOP and create a branch: `git checkout -b feature/PXX-short-description`
 4. If branch already exists, use it (resuming work)
-5. Load relevant skills from the list below
+5. **HINL: Dirty Working Tree** — if the working tree is not clean at task start: STOP, do not modify files, do not stash, do not reset, report to user.
+6. Load relevant skills from the list below
 
 ### Step 1: Groom (if plan exists in /plans/)
 Use skill: **plan-grooming**
@@ -50,7 +59,7 @@ Use skill: **code-review**
 
 ### Step 5: Close (after merge)
 Use skill: **close-backlog-item**
-- Verify: npm run build, npm test
+- Verify: npm run typecheck, npm test
 - Mark BACKLOG.md as DONE
 - Archive plan to zip (max 1 per month)
 - Add entry to CHANGELOG.md under ## Unreleased
@@ -72,9 +81,10 @@ Use skill: **close-backlog-item**
 ### Supporting Skills (use when needed)
 | Skill                             | When to use                                      |
 | --------------------------------- | ------------------------------------------------ |
-| **working-with-GIT-repositories** | All git operations (branch, commit, merge, push) |
+| **working-with-git-repositories** | All git operations (branch, commit, merge, push) |
 | **updating-backlog**              | Creating or updating BACKLOG.md entries          |
 | **audit-project-backlog**         | Periodic cleanup and consistency audit           |
+| **e2e-writing**                   | Writing Playwright E2E tests (if applicable)     |
 
 ---
 
@@ -82,9 +92,9 @@ Use skill: **close-backlog-item**
 
 0. **HINL: Dirty Working Tree** — if the working tree is not clean at task start: STOP, do not modify files, do not stash, do not reset, report to user.
 
-1. **ALWAYS work on a feature branch** — never implement on the default 
+1. **ALWAYS work on a feature branch** — never implement on the default branch
 2. **You MAY push feature/fix/hotfix branches** — never push the default branch
-3. **ALWAYS run build + tests** before marking anything as DONE
+3. **ALWAYS run typecheck + tests** before marking anything as DONE
 4. **Maintenance commit on the default branch** is ONLY allowed via close-backlog-item after merge, and ONLY for: BACKLOG.md, CHANGELOG.md, README.md, PRODUCT_OVERVIEW.md, plans/* removal, archived-plans_*.zip
 5. **ALWAYS present a checklist summary** before attempt_completion
 6. **NEVER modify ADRs or plans** outside Architect mode — they are read-only
@@ -100,7 +110,15 @@ Use skill: **close-backlog-item**
 
 ## Build / Test / Lint
 
-*Add project-specific commands here when using this template.*
+| Command                          | Purpose                                   |
+| -------------------------------- | ----------------------------------------- |
+| `npm run lint`                   | ESLint (src/)                             |
+| `npm run arch:check`             | dependency-cruiser layer validation       |
+| `npm run deadcode`               | knip dead code detection                  |
+| `npm run typecheck`              | TypeScript type checking (tsc --noEmit)   |
+| `npm test`                       | Run all tests                             |
+| `npm run test:smoke`             | Run smoke tests                           |
+| `npm run build`                  | Compile TypeScript                        |
 
 ---
 

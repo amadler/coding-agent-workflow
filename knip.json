@@ -1,0 +1,21 @@
+{
+  "$schema": "https://unpkg.com/knip@5/schema.json",
+  "entry": [
+    "TODO: list your entry point files here, e.g.:",
+    "src/index.ts",
+    "src/app.ts"
+  ],
+  "project": [
+    "src/**/*.ts"
+  ],
+  "ignoreDependencies": [
+    "TODO: add deps used only in config files here"
+  ],
+  "rules": {
+    "binaries": "warn"
+  },
+  "ignoreExportsUsedInFile": {
+    "interface": true,
+    "type": true
+  }
+}

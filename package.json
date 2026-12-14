@@ -1,0 +1,31 @@
+{
+  "name": "coding-agent-workflow",
+  "version": "1.0.0",
+  "description": "Template for AI-agent-assisted project workflow",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint": "eslint src/",
+    "arch:check": "depcruise --config .dependency-cruiser.cjs --output-type err src",
+    "deadcode": "knip",
+    "typecheck": "tsc --noEmit",
+    "test": "echo \"TODO: define test command\"",
+    "test:smoke": "echo \"TODO: define smoke test command\"",
+    "prepare": "husky"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9",
+    "dependency-cruiser": "^18",
+    "eslint": "^9",
+    "eslint-plugin-sonarjs": "^3",
+    "husky": "^9",
+    "knip": "^5",
+    "lint-staged": "^15",
+    "typescript": "^5",
+    "typescript-eslint": "^8",
+    "validate-branch-name": "^1"
+  },
+  "lint-staged": {
+    "*.ts": "eslint --fix"
+  }
+}

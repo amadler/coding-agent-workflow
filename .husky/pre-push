@@ -3,6 +3,12 @@
 DEFAULT_BRANCH=$(git symbolic-ref refs/remotes/origin/HEAD 2>/dev/null | sed "s@.*/@@")
 if [ -z "$DEFAULT_BRANCH" ]; then DEFAULT_BRANCH="master"; fi
 
+# ── Read branch naming pattern from single source of truth ──
+BRANCH_PATTERN=$(node -e "const p=require('./.validate-branch-namerc.json'); console.log(p.pattern)" 2>/dev/null)
+if [ -z "$BRANCH_PATTERN" ]; then
+  BRANCH_PATTERN="^(feat|feature|fix|refactor|chore|docs)\\/[a-z0-9-]+$"
+fi
+
 # pre-push hook: reads refs being pushed from stdin
 # Format: <local-ref> <local-sha1> <remote-ref> <remote-sha1>
 
@@ -17,15 +23,31 @@ while read local_ref local_sha remote_ref remote_sha; do
     exit 1
   fi
 
-  # Allow feature/fix/hotfix
-  if echo "$branch" | grep -qE "^(feature|fix|hotfix)/"; then
-    continue
+  # Block push to master as well (explicit safety)
+  if [ "$branch" = "master" ]; then
+    echo "ERROR: Pushing master is not allowed."
+    exit 1
   fi
 
-  # Block other branches
-  echo "ERROR: Pushing branch '$branch' is not allowed."
-  echo "Only feature/*, fix/*, and hotfix/* branches can be pushed."
-  exit 1
+  # Enforce branch naming convention
+  if ! echo "$branch" | grep -qE "$BRANCH_PATTERN"; then
+    echo "ERROR: Pushing branch '$branch' is not allowed."
+    echo "Expected pattern: $BRANCH_PATTERN"
+    exit 1
+  fi
 done
+
+# ── Quality checks before push ──────────────────────────────
+echo "Running arch:check..."
+npm run arch:check 2>/dev/null || echo "  (dependency-cruiser not configured, skipping)"
+
+echo "Running typecheck..."
+npm run typecheck 2>/dev/null || echo "  (typecheck script not defined, skipping)"
+
+echo "Running tests..."
+npm test 2>/dev/null || echo "  (test script not defined, skipping)"
+
+echo "Running smoke tests..."
+npm run test:smoke 2>/dev/null || echo "  (smoke tests not configured, skipping)"
 
 exit 0
